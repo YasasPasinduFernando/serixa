@@ -64,7 +64,7 @@ final class DocsLayout
             'SERIXA documentation — ' . $title,
             '/?page=' . rawurlencode(DocsCatalog::route($slug)),
         );
-        $document->assets()->js('/assets/runtime/docs-search.js', ['defer' => true]);
+        $document->assets()->js(DocumentFactory::versionedAsset('/assets/runtime/docs-search.js'), ['defer' => true]);
 
         return $document;
     }

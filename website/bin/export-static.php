@@ -132,7 +132,8 @@ function rewriteProductionPageUrls(string $html): string
  */
 function injectThemeStaticScript(string $html): string
 {
-    $tag = '<script src="/assets/runtime/theme-static.js"></script>';
+    $url = \App\DocumentFactory::versionedAsset('/assets/runtime/theme-static.js');
+    $tag = '<script src="' . htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '"></script>';
     if (str_contains($html, $tag) || str_contains($html, 'theme-static.js')) {
         return $html;
     }
@@ -261,7 +262,7 @@ file_put_contents(
   Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: https:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self'
 
 /assets/*
-  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 HEADERS
 );
