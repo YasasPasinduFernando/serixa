@@ -53,6 +53,10 @@ final class Feather extends AbstractOutlinePack
             'refresh-cw' => 'arrow-path',
             'sliders' => 'adjustments-horizontal',
             'filter' => 'funnels',
+            'funnel' => 'funnels',
+            'video-camera' => 'camera',
+            'video' => 'camera',
+            'identification' => 'user-circle',
             'globe' => 'globe',
         ];
     }

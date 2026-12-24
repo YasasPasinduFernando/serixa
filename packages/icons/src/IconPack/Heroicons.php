@@ -30,6 +30,9 @@ final class Heroicons extends AbstractOutlinePack
             'info' => 'information-circle',
             'success' => 'check-circle',
             'error' => 'x-circle',
+            'funnel' => 'funnels',
+            'video-camera' => 'camera',
+            'identification' => 'user-circle',
         ];
     }
 }

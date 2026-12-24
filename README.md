@@ -33,7 +33,7 @@ You get:
 ## Quick start
 
 ```bash
-composer require serixa/framework
+composer require serixa/framework:^2.0
 ```
 
 ```php
@@ -99,55 +99,46 @@ Widgets are PHP objects. The renderer walks the tree, resolves theme classes / t
 ## Installation
 
 | Path | Guide |
-|------|--------|
-| Path / monorepo | [docs/installation.md](docs/installation.md) |
+|------|-------|
+| Packagist / Composer | `composer require serixa/framework:^2.0` — [docs/installation.md](docs/installation.md) |
 | Getting started | [docs/getting-started.md](docs/getting-started.md) |
+| Upgrade v1.x -> v2.0.0 | [UPGRADE-2.0.md](UPGRADE-2.0.md) · [docs/UPGRADE-v2.md](docs/UPGRADE-v2.md) |
 | First blog tutorial | [docs/first-blog.md](docs/first-blog.md) |
 | First dashboard | [docs/first-dashboard.md](docs/first-dashboard.md) |
 
 **Requirements:** PHP **8.2+**, Composer 2.
 
-Until `serixa/framework` is on Packagist, use a Composer path repository pointing at this monorepo’s `framework/` directory (see installation guide).
+Pass `--local` when scaffolding inside a monorepo checkout (`vendor/bin/serixa new my-app --local`) to link via Composer `path` repository instead of Packagist.
 
 ---
 
 ## Package ecosystem
 
-This monorepo ships **`serixa/framework`** plus first-party packages under [`packages/`](packages/).
+This repository ships **`serixa/framework` (v2.0.0)** plus approved open-source companion packages under [`packages/`](packages/).
 
 ### Core
 
 | Package | Role |
 |---------|------|
-| [`serixa/framework`](framework/) | Widget engine, Document, Renderer, Theme, StyleSheet, client runtime |
+| [`serixa/framework`](framework/) | Widget engine, `Grid`, `Document`, `Renderer`, `CustomTheme`, `StyleCompiler`, `serixa.js` v2.0.0 |
 
 ### UI kits
 
 | Package | Role |
 |---------|------|
-| `serixa/icons` | Icon set |
-| `serixa/forms` | Forms + validation helpers |
-| `serixa/admin` | Admin shell / panels |
-| `serixa/charts` | SSR chart widgets |
-| `serixa/calendar` | Calendar widgets |
-| `serixa/auth-ui` | Login / register / profile **UI** (no session layer) |
+| [`serixa/icons`](packages/icons/) | Inline SVG icon widgets (`heroicons`, `feather`, `lucide`) |
+| [`serixa/forms`](packages/forms/) | FormBuilder, FormBinder, RequestData, CSRF & Validator |
+| [`serixa/admin`](packages/admin/) | Admin `AppShell`, `Sidebar`, `TopBar`, `MetricCard`, `Page` |
+| [`serixa/charts`](packages/charts/) | SSR SVG charts with accessible table fallbacks |
+| [`serixa/calendar`](packages/calendar/) | Month, week, day, timeline & mini-calendar widgets |
+| [`serixa/auth-ui`](packages/auth-ui/) | Login, register & profile UI surfaces (HTML only) |
 
 ### Developer tools
 
 | Package | Role |
 |---------|------|
-| `serixa/cli` | `serixa new`, `make:*`, `build`, `docs`, doctor / profile |
-| `serixa/devtools` | Dev-only inspectors / overlays |
-
-### Official domain packages (v0.1.0)
-
-Enterprise, commerce, CMS, files, security, and more — see the full list in [docs/ecosystem-roadmap.md](docs/ecosystem-roadmap.md) and the live [Packages](https://serixa.yasaboy.com/?page=packages) catalog.
-
-### Experimental adapters (v0.1.0)
-
-Search, AI, notifications, OAuth, payments, and cloud storage packages ship as **client-port adapters** with `Fake*` implementations for offline tests. You provide real HTTP/SDK clients in production. Labeled **Experimental** on the docs site until they mature.
-
-Local development uses Composer **path** repositories and `*@dev` constraints inside the monorepo.
+| [`serixa/cli`](packages/cli/) | `serixa` v2.0.0 (`new`, `make:*`, `build`, `docs`, `doctor`, `profile`) |
+| [`serixa/devtools`](packages/devtools/) | Dev-only tree inspectors & overlays |
 
 ---
 
@@ -155,31 +146,27 @@ Local development uses Composer **path** repositories and `*@dev` constraints in
 
 | Starter | Status |
 |---------|--------|
-| [`starters/blog`](starters/blog/) | Full |
-| [`starters/admin`](starters/admin/) | Full |
-| [`starters/crm`](starters/crm/) | Full |
-| [`starters/ecommerce`](starters/ecommerce/) | Scaffold |
-| [`starters/portfolio`](starters/portfolio/) | Scaffold |
-| [`starters/docs`](starters/docs/) | Scaffold |
+| [`starters/blog`](starters/blog/) | Full kit |
+| [`starters/admin`](starters/admin/) | Full kit |
+| [`starters/crm`](starters/crm/) | Full kit |
 
 ---
 
 ## Architecture
 
-Monorepo layout:
+Public repository layout:
 
 ```text
 SERIXA/
-  framework/     # serixa/framework (production package)
-  packages/      # Official first-party packages
-  starters/      # Starter kits
+  framework/     # serixa/framework (v2.0.0 package)
+  packages/      # Approved first-party packages
+  starters/      # Full starter kits (admin, blog, crm)
   website/       # Documentation site (SERIXA SSR app)
-  docs/          # Markdown documentation source
-  playground/    # Local demos
-  tools/         # Scripts & release helpers
+  docs/          # Public Markdown documentation source
+  tools/         # Scripts & release safety tooling
 ```
 
-Deeper reading: [docs/architecture.md](docs/architecture.md) · [docs/monorepo.md](docs/monorepo.md) · [docs/API_STABILITY.md](docs/API_STABILITY.md) · [docs/adr/](docs/adr/)
+Deeper reading: [docs/architecture.md](docs/architecture.md) · [docs/widget-tree.md](docs/widget-tree.md) · [docs/themes.md](docs/themes.md) · [RELEASE_PROCESS.md](RELEASE_PROCESS.md)
 
 ---
 
@@ -188,24 +175,22 @@ Deeper reading: [docs/architecture.md](docs/architecture.md) · [docs/monorepo.m
 | Topic | Link |
 |-------|------|
 | Live docs site | [https://serixa.yasaboy.com](https://serixa.yasaboy.com) |
+| Release notes v2.0.0 | [docs/RELEASE-NOTES-v2.md](docs/RELEASE-NOTES-v2.md) |
+| Upgrade guide v2.0 | [docs/UPGRADE-v2.md](docs/UPGRADE-v2.md) |
 | Installation | [docs/installation.md](docs/installation.md) |
 | Getting started | [docs/getting-started.md](docs/getting-started.md) |
 | Styling / Theme Compiler | [docs/styling.md](docs/styling.md) |
-| Rendering | [docs/rendering-engine.md](docs/rendering-engine.md) |
-| CLI | [docs/cli.md](docs/cli.md) |
+| Themes & Dark Mode | [docs/themes.md](docs/themes.md) |
+| CLI v2.0.0 | [docs/cli.md](docs/cli.md) |
 | FAQ | [docs/faq.md](docs/faq.md) |
-| Ecosystem roadmap | [docs/ecosystem-roadmap.md](docs/ecosystem-roadmap.md) |
-| Framework review backlog | [docs/framework-review.md](docs/framework-review.md) |
+| Roadmap | [docs/roadmap.md](docs/roadmap.md) |
 
 ---
 
 ## Roadmap
 
-- **Framework:** API-frozen at **v1.0.0** (additive-only).  
-- **Ecosystem:** Phases 1–11 complete locally (enterprise → CLI templates).  
-- **Next:** Phase 12 specialized starters (booking, school, hospital, …).  
-
-Details: [docs/ecosystem-roadmap.md](docs/ecosystem-roadmap.md) · root [ROADMAP.md](ROADMAP.md)
+- **Current stable release:** **v2.0.0** (Security hardening, dark mode fixes, `Grid`, `CustomTheme`, Packagist `^2.0`).
+- **Details:** [docs/roadmap.md](docs/roadmap.md) · [CHANGELOG.md](CHANGELOG.md)
 
 ---
 

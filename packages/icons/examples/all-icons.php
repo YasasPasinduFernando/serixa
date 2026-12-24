@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use Serixa\Styling\StyleSheet;
 
 use Serixa\Component\Column;
 use Serixa\Component\Row;

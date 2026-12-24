@@ -6,7 +6,7 @@ namespace App\Examples;
 
 use Serixa\Component\Card;
 use Serixa\Component\Column;
-use Serixa\Component\Row;
+use Serixa\Component\Grid;
 use Serixa\Component\Text;
 use Serixa\Document\Document;
 
@@ -24,18 +24,18 @@ final class AdminExamplePage extends ExamplePage
             'Admin Showcase',
             'Dashboard shell patterns from the official admin starter.',
             [
-                Row::make([
+                Grid::make([
                     self::metric('Users', '2,481'),
                     self::metric('Orders', '914'),
                     self::metric('Revenue', '$48k'),
-                ])->gap(4),
+                ])->columns(['base' => 1, 'md' => 3])->gap(4)->fill(),
                 Card::make()
                     ->title('Recent activity')
                     ->child(
                         Column::make([
                             Text::make('Ada created a role')->size('sm'),
                             Text::make('Grace updated permissions')->size('sm')->tone('muted'),
-                        ])->gap(2),
+                        ])->gap(2)->alignStart(),
                     ),
             ],
         );

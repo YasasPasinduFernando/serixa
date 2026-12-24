@@ -84,6 +84,16 @@ final class Page extends Component implements AdminWidgetInterface
     }
 
     /**
+     * Alias for {@see body()} for consistency with container widgets.
+     *
+     * @param WidgetInterface|string|list<WidgetInterface|string> ...$children
+     */
+    public function children(WidgetInterface|string|array ...$children): self
+    {
+        return $this->body(...$children);
+    }
+
+    /**
      * @param WidgetInterface|string|list<WidgetInterface|string> ...$body
      */
     public function body(WidgetInterface|string|array ...$body): self

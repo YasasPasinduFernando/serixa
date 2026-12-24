@@ -4,8 +4,9 @@
 
 | Version | Supported |
 |---------|-----------|
-| 1.x     | Yes       |
-| < 1.0   | Best-effort for critical issues only |
+| 2.0.x   | Yes       |
+| 1.0.x   | Critical security fixes |
+| < 1.0   | Unsupported |
 
 ## Reporting a vulnerability
 

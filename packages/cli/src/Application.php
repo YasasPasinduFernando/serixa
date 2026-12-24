@@ -13,7 +13,7 @@ use Serixa\Cli\Support\FrameworkLocator;
  */
 final class Application
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '2.0.0';
 
     private ?TemplateEngine $templateEngine = null;
 
@@ -244,6 +244,7 @@ final class Application
                 'serixa new admin',
                 'serixa new blog',
                 'serixa new my-app --type=crm',
+                'serixa new my-app --local   (link local monorepo checkout instead of Packagist)',
                 'Presets: admin, blog, ecommerce, crm, cms, saas (use --type= for custom folder names)',
                 'Avoid creating projects inside the framework tree (path-repo recursion).',
             ],

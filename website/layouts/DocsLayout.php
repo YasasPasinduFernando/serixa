@@ -58,11 +58,14 @@ final class DocsLayout
             ->class($theme === 'dark' ? 'site-shell dark' : 'site-shell')
             ->attribute('data-theme', $theme);
 
-        return DocumentFactory::make(
+        $document = DocumentFactory::make(
             $title,
             $shell,
             'SERIXA documentation — ' . $title,
             '/?page=' . rawurlencode(DocsCatalog::route($slug)),
         );
+        $document->assets()->js('/assets/runtime/docs-search.js', ['defer' => true]);
+
+        return $document;
     }
 }

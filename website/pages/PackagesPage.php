@@ -4,15 +4,18 @@ declare(strict_types=1);
 
 namespace App;
 
+use Serixa\Component\Badge;
 use Serixa\Component\Card;
 use Serixa\Component\Column;
 use Serixa\Component\Container;
+use Serixa\Component\Grid;
 use Serixa\Component\Link;
+use Serixa\Component\Row;
 use Serixa\Component\Text;
 use Serixa\Document\Document;
 
 /**
- * Official packages index — tiered catalog.
+ * Official public v2.0.0 package catalog.
  */
 final class PackagesPage
 {
@@ -35,43 +38,61 @@ final class PackagesPage
 
             $cards = [];
             foreach ($packages as $package) {
-                $badge = match ($package['maturity']) {
-                    'stable' => 'Stable',
-                    'experimental' => 'Experimental',
-                    default => 'v0.1.0',
-                };
+                $badgeText = $package['maturity'] === 'v2.0.0' ? 'v2.0.0' : 'Companion';
+                $badgeColor = $package['maturity'] === 'v2.0.0' ? 'success' : 'primary';
+
                 $cards[] = Card::make()
                     ->title($package['title'])
-                    ->child(Text::make($package['name'] . ' · ' . $badge)->size('sm')->tone('muted'))
-                    ->child(Text::make($package['description']))
-                    ->child(Link::make('Documentation →')->href($package['href']));
+                    ->child(
+                        Row::make([
+                            Text::make($package['name'])->size('sm')->tone('muted'),
+                            Badge::make($badgeText)->color($badgeColor),
+                        ])->spaceBetween()->alignCenter(),
+                    )
+                    ->child(Text::make($package['description'])->tone('muted'))
+                    ->child(Link::make('Documentation →')->href($package['href'])->class('card-link'))
+                    ->class('package-card');
             }
 
-            $intro = match ($tier) {
-                'Experimental Packages' => 'Client-port adapters with Fake* clients for offline QA. Inject real HTTP/SDK clients in production. Not battle-tested SaaS SDKs.',
-                'Official Packages' => 'Domain packages at v0.1.0 — production-shaped APIs; continue to validate in your app before relying on them heavily.',
-                default => '',
-            };
-
-            $block = [
+            $sections[] = Column::make([
                 Text::make($tier)->as('h2')->size('xl')->weight('bold'),
-            ];
-            if ($intro !== '') {
-                $block[] = Text::make($intro)->tone('muted');
-            }
-            $block[] = Column::make($cards)->gap(4);
-
-            $sections[] = Column::make($block)->gap(3);
+                Grid::make($cards)->columns(['base' => 1, 'md' => 2, 'lg' => 3])->gap(4)->fill(),
+            ])->gap(3)->alignStretch();
         }
+
+        $starters = Grid::make([
+            self::starterCard('serixa/starter-admin', 'Admin Starter', 'Operational dashboard layout with Sidebar, TopBar, MetricGrid, and DataTable.', '?page=examples-admin'),
+            self::starterCard('serixa/starter-blog', 'Blog Starter', 'Editorial layout, article feeds, category listings, and contact form patterns.', '?page=examples-blog'),
+            self::starterCard('serixa/starter-crm', 'CRM Starter', 'Pipeline metrics, customer directory tables, and calendar activity views.', '?page=examples-crm'),
+        ])->columns(['base' => 1, 'md' => 3])->gap(4)->fill();
+
+        $sections[] = Column::make([
+            Text::make('Official Starter Kits')->as('h2')->size('xl')->weight('bold'),
+            Text::make('Complete scaffoldable starter repositories tested end-to-end with PHPUnit, PHPStan, and PHP-CS-Fixer.')->tone('muted'),
+            $starters,
+        ])->gap(3)->alignStretch();
 
         $page = Container::make(
             Column::make(array_merge([
-                Text::make('Packages')->as('h1')->size('2xl')->weight('bold'),
-                Text::make('First-party SERIXA packages in this monorepo. Tiers separate core UI, domain packages, and experimental adapters.')
-                    ->tone('muted'),
-            ], $sections))->gap(8)->alignStart(),
-        )->maxWidth('xl')->padding('lg');
+                Column::make([
+                    Badge::make('Official Packages · v2.0.0')->color('primary'),
+                    Text::make('Packages')->as('h1')->size('2xl')->weight('bold'),
+                    Text::make('Composer packages included in the public SERIXA v2.0.0 open-source ecosystem, plus verified starter kits.')
+                        ->tone('muted'),
+                ])->gap(2)->alignStart(),
+            ], $sections))->gap(8)->alignStretch(),
+        )->maxWidth('xl')->padding('lg')->class('site-section-container');
 
         return SiteLayout::wrap('packages', $page, 'Packages');
+    }
+
+    private static function starterCard(string $name, string $title, string $description, string $href): Card
+    {
+        return Card::make()
+            ->title($title)
+            ->child(Text::make($name)->size('sm')->tone('muted'))
+            ->child(Text::make($description)->tone('muted'))
+            ->child(Link::make('Preview pattern →')->href($href)->class('card-link'))
+            ->class('package-card');
     }
 }

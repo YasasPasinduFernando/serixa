@@ -4,17 +4,8 @@
     "type": "project",
     "require": {
         "php": "^8.2",
-        "serixa/framework": "*@dev"
-    },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "{{FrameworkPath}}",
-            "options": {
-                "symlink": true
-            }
-        }
-    ],
+        "serixa/framework": "{{FrameworkConstraint}}"
+    },{{RepositoriesSection}}
     "autoload": {
         "psr-4": {
             "App\\Pages\\": "pages/",
@@ -26,7 +17,5 @@
     },
     "scripts": {
         "start": "php -S localhost:8000 -t public"
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    }{{StabilitySection}}
 }

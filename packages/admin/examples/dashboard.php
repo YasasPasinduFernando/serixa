@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use Serixa\Styling\StyleSheet;
-
 use Serixa\Admin\Breadcrumb\Breadcrumb;
 use Serixa\Admin\Breadcrumb\BreadcrumbItem;
 use Serixa\Admin\Cards\InfoCard;
@@ -27,6 +25,7 @@ use Serixa\Admin\UserMenu\UserMenu;
 use Serixa\Component\Row;
 use Serixa\Document\Document;
 use Serixa\Rendering\Renderer;
+use Serixa\Styling\StyleSheet;
 
 $sidebar = Sidebar::make()->children(
     SidebarGroup::make()->label('Overview')->items(

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Examples;
 
 use Serixa\Component\Card;
-use Serixa\Component\Row;
+use Serixa\Component\Grid;
 use Serixa\Component\Text;
 use Serixa\Document\Document;
 
@@ -23,11 +23,11 @@ final class EcommerceExamplePage extends ExamplePage
             'Ecommerce Showcase',
             'Catalog and storefront shell patterns.',
             [
-                Row::make([
+                Grid::make([
                     Card::make()->title('Linen Tee')->child(Text::make('$48')->weight('bold')),
                     Card::make()->title('Canvas Tote')->child(Text::make('$32')->weight('bold')),
                     Card::make()->title('Desk Lamp')->child(Text::make('$89')->weight('bold')),
-                ])->gap(4),
+                ])->columns(['base' => 1, 'md' => 3])->gap(4)->fill(),
                 self::metric('Cart items', '3'),
             ],
         );

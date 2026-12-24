@@ -44,7 +44,7 @@ final class ConsoleTest extends TestCase
         $app = new Application(cliRoot: $this->cliRoot, frameworkRoot: $this->frameworkRoot);
         $io = new InputOutput(true);
         $this->assertSame(0, $app->run(['serixa', 'version'], $io));
-        $this->assertStringContainsString('0.2.0', $io->output());
+        $this->assertStringContainsString('2.0.0', $io->output());
 
         $io = new InputOutput(true);
         $this->assertSame(0, $app->run(['serixa', 'help'], $io));
@@ -160,6 +160,15 @@ final class ConsoleTest extends TestCase
             $project = $this->tmp . DIRECTORY_SEPARATOR . 'blog';
             $this->assertDirectoryExists($project);
             $this->assertFileExists($project . DIRECTORY_SEPARATOR . 'composer.json');
+            $composerJson = json_decode((string) file_get_contents($project . DIRECTORY_SEPARATOR . 'composer.json'), true, 512, JSON_THROW_ON_ERROR);
+            $this->assertSame('^2.0', $composerJson['require']['serixa/framework'] ?? null);
+            $this->assertArrayNotHasKey('repositories', $composerJson);
+
+            $ioLocal = new InputOutput(true);
+            $this->assertSame(0, $app->run(['serixa', 'new', 'local-blog', '--type=blog', '--local'], $ioLocal), $ioLocal->output());
+            $localComposer = json_decode((string) file_get_contents($this->tmp . DIRECTORY_SEPARATOR . 'local-blog' . DIRECTORY_SEPARATOR . 'composer.json'), true, 512, JSON_THROW_ON_ERROR);
+            $this->assertSame('*@dev', $localComposer['require']['serixa/framework'] ?? null);
+            $this->assertArrayHasKey('repositories', $localComposer);
             $this->assertFileExists($project . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'HomePage.php');
             $this->assertFileExists($project . DIRECTORY_SEPARATOR . 'pages' . DIRECTORY_SEPARATOR . 'PostsPage.php');
             $this->assertFileExists($project . DIRECTORY_SEPARATOR . 'public' . DIRECTORY_SEPARATOR . 'assets' . DIRECTORY_SEPARATOR . 'runtime' . DIRECTORY_SEPARATOR . 'serixa.js');

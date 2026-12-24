@@ -7,3 +7,24 @@
     display: none !important;
   }
 }
+
+@layer components {
+  [data-serixa-tab][aria-selected="true"] {
+    border-color: #0d9488;
+    color: #115e59;
+    font-weight: 600;
+  }
+  [data-serixa-tab][aria-selected="false"] {
+    border-color: transparent;
+    color: #475569;
+    font-weight: 400;
+  }
+  :is(.dark, [data-theme="dark"]) [data-serixa-tab][aria-selected="true"] {
+    border-color: #2dd4bf;
+    color: #99f6e4;
+  }
+  :is(.dark, [data-theme="dark"]) [data-serixa-tab][aria-selected="false"] {
+    border-color: transparent;
+    color: #cbd5e1;
+  }
+}

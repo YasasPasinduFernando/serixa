@@ -353,4 +353,16 @@ final class AdminTest extends TestCase
         $this->assertStringContainsString('Manage accounts', $html);
         $this->assertStringContainsString('Create', $html);
     }
+
+    public function testPageSupportsChildrenAlias(): void
+    {
+        $html = $this->renderer->render(
+            \Serixa\Admin\Page\Page::make()
+                ->title('Reports')
+                ->children(\Serixa\Component\Text::make('Quarterly summary')),
+        );
+
+        $this->assertStringContainsString('Reports', $html);
+        $this->assertStringContainsString('Quarterly summary', $html);
+    }
 }

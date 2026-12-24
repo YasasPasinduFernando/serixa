@@ -1,18 +1,18 @@
-# SERIXA CLI (`serixa/cli` v0.2.0)
+# SERIXA CLI (`serixa/cli` v2.0.0)
 
-The CLI is a **separate Composer package** from the runtime engine.
+The CLI is a **separate Composer package** from the runtime framework.
 
 | Package | Role |
 |---------|------|
-| `serixa/framework` | Widgets, renderer, theme, document, `serixa.js` |
-| `serixa/cli` | Scaffolding, build, doctor, profile, inspect |
+| `serixa/framework` | Widgets, renderer, theme compiler, document engine, `serixa.js` |
+| `serixa/cli` | Project scaffolding, code generators, offline asset build, diagnostics |
 
 ```bash
-composer require --dev serixa/cli
+composer require --dev serixa/cli:^2.0
 vendor/bin/serixa version
 ```
 
-Monorepo:
+From a monorepo clone:
 
 ```bash
 cd packages/cli
@@ -20,51 +20,43 @@ composer install
 php bin/serixa version
 ```
 
-Namespace: **`Serixa\Cli\`**. Templates live in `packages/cli/templates/`.
+## Scaffolding a Project (`serixa new`)
 
-New to SERIXA? [getting-started.md](getting-started.md) and [first-blog.md](first-blog.md).
+By default in v2.0.0, `serixa new` generates a portable Packagist `composer.json` targeting `"serixa/framework": "^2.0"`:
 
-## Global commands
+```bash
+vendor/bin/serixa new my-blog --type=blog
+cd my-blog
+composer install
+vendor/bin/serixa build
+php -S localhost:8000 -t public
+```
+
+Pass `--local` when developing inside a local monorepo checkout to generate a Composer `path` repository pointing to the local `framework/` directory (`*@dev`).
+
+## Global & Generator Commands
 
 | Command | Purpose |
 |---------|---------|
-| `serixa` | Banner + usage + quick start |
-| `serixa version` / `--version` / `-V` | Print CLI version (fast path) |
-| `serixa help [command]` | Help |
-| `serixa list` | List commands |
-
-## Project & generators
-
-| Command | Purpose |
-|---------|---------|
-| `serixa new admin` | Scaffold admin / blog / ecommerce / crm / cms / saas (or `--type=`) |
+| `serixa version` / `--version` / `-V` | Print CLI `2.0.0` version |
+| `serixa help [command]` | Show command help |
+| `serixa list` | List all registered commands |
+| `serixa new <name> [--type=...] [--local]` | Scaffold `admin`, `blog`, `ecommerce`, `crm`, `cms`, `saas` |
 | `serixa make:page Dashboard` | Create `pages/DashboardPage.php` |
 | `serixa make:component UserCard` | Create `components/UserCard.php` |
 | `serixa make:layout Admin` | Create `layouts/AdminLayout.php` |
 | `serixa make:theme Dark` | Create `themes/DarkTheme.php` |
 | `serixa make:plugin Charts` | Create `plugins/ChartsPlugin.php` |
 
-## DX tooling
+## Build & Diagnostic Tooling
 
 | Command | Purpose |
 |---------|---------|
 | `serixa docs` | Write `docs/generated/*` |
-| `serixa build` | Offline CSS (`serixa.css`), runtime copy, manifest, docs cache |
+| `serixa build` | Compile offline CSS (`serixa.css`), copy `serixa.js`, emit manifest |
 | `serixa dev --once` | Single watch cycle (omit `--once` to poll) |
-| `serixa doctor` | PHP / extensions / framework CSS / project asset checks |
-| `serixa inspect` | Print cwd, stylesheet URL, and a theme sample |
-| `serixa benchmark` | Sample ThemeCompiler / StyleCompiler / Renderer timings |
-| `serixa profile` | Cold/warm profile for caches, theme map, Renderer, Document |
-| `serixa cache:clear` | Clear in-process ClassMerger / ThemeCompiler / pipeline caches |
-
-Theme and asset compilation are performed by `serixa build` (and `serixa dev`). There are no separate `theme:compile` / `asset:compile` commands.
-
-## Plugin commands
-
-```php
-use Serixa\Cli\Plugin;
-
-Plugin::registerCommand(new MyCommand());
-```
-
-See also [scaffolding.md](scaffolding.md), [project-generator.md](project-generator.md), [templates.md](templates.md), [monorepo.md](monorepo.md), [accessibility.md](accessibility.md).
+| `serixa doctor` | Inspect PHP >= 8.2, extensions, `Serixa::VERSION`, and compiled assets |
+| `serixa inspect` | Print cwd, stylesheet URL, and resolved theme sample |
+| `serixa benchmark` | Benchmark `ThemeCompiler`, `StyleCompiler`, and `Renderer` |
+| `serixa profile` | Detailed cold/warm timings for caches and `Document` |
+| `serixa cache:clear` | Clear in-process caches |

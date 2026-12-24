@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use Serixa\Styling\StyleSheet;
-
 use Serixa\AuthUi\Components\BrandLogo;
 use Serixa\AuthUi\Components\PasswordRequirements;
 use Serixa\AuthUi\Components\PasswordStrength;
@@ -14,6 +12,7 @@ use Serixa\AuthUi\Layout\AuthLayout;
 use Serixa\AuthUi\Pages\RegisterCard;
 use Serixa\Document\Document;
 use Serixa\Rendering\Renderer;
+use Serixa\Styling\StyleSheet;
 
 $layout = AuthLayout::make()->card(AuthCard::make(
     RegisterCard::make()

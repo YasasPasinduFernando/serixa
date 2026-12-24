@@ -103,13 +103,21 @@ abstract class Chart extends Component implements ChartWidgetInterface
      */
     public function dataset(Dataset|callable $dataset): static
     {
+        $existingLabels = $this->dataset->labelList();
+
         if ($dataset instanceof Dataset) {
+            if ($dataset->labelList() === [] && $existingLabels !== []) {
+                $dataset->labels($existingLabels);
+            }
             $this->dataset = $dataset;
 
             return $this;
         }
 
         $built = Dataset::make();
+        if ($existingLabels !== []) {
+            $built->labels($existingLabels);
+        }
         $dataset($built);
         $this->dataset = $built;
 

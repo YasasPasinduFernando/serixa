@@ -1,9 +1,0 @@
-parameters:
-  level: 6
-  paths:
-    - src
-    - tests
-  excludePaths:
-    analyseAndScan:
-      - vendor
-  treatPhpDocTypesAsCertain: false

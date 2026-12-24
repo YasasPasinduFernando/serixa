@@ -199,4 +199,25 @@ final class ChartsTest extends TestCase
         $this->assertStringNotContainsString('<table', $html);
         $this->assertStringContainsString('<svg', $html);
     }
+
+    public function testLabelsCalledBeforeDatasetArePreserved(): void
+    {
+        $callbackHtml = $this->renderer->renderWidget(
+            BarChart::make()
+                ->labels(['Q1', 'Q2'])
+                ->dataset(static function (Dataset $d): void {
+                    $d->addSeries(Series::make('Rev')->values([10, 20]));
+                }),
+        );
+        $this->assertStringContainsString('Q1', $callbackHtml);
+        $this->assertStringContainsString('Q2', $callbackHtml);
+
+        $instanceHtml = $this->renderer->renderWidget(
+            BarChart::make()
+                ->labels(['Jan', 'Feb'])
+                ->dataset(Dataset::make()->addSeries(Series::make('Rev')->values([5, 8]))),
+        );
+        $this->assertStringContainsString('Jan', $instanceHtml);
+        $this->assertStringContainsString('Feb', $instanceHtml);
+    }
 }
