@@ -8,7 +8,7 @@ use App\DocsCatalog;
 
 /**
  * Lightweight Markdown → HTML converter for first-party documentation.
- * Trusted content only (monorepo /docs and ROADMAP.md).
+ * Trusted content only (monorepo /docs).
  */
 final class Markdown
 {

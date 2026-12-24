@@ -178,7 +178,29 @@ foreach ($routes as $page) {
     echo "Wrote {$target}\n";
 }
 
-// Static assets
+// Static assets (ensure search index is up-to-date too)
+$searchEntries = [];
+foreach (\App\DocsCatalog::all() as $docEntry) {
+    $docPath = \App\DocsCatalog::resolvePath($docEntry['source']);
+    $rawDoc = is_file($docPath) ? (string) file_get_contents($docPath) : '';
+    $plainDoc = trim((string) preg_replace('/\s+/', ' ', str_replace(['`', '#', '*', '|'], '', strip_tags($rawDoc))));
+    $searchEntries[] = [
+        'slug' => $docEntry['slug'],
+        'title' => $docEntry['title'],
+        'group' => $docEntry['group'],
+        'url' => '/' . rawurlencode(\App\DocsCatalog::route($docEntry['slug'])) . '/',
+        'snippet' => mb_substr($plainDoc, 0, 140),
+        'text' => mb_substr($plainDoc, 0, 1800),
+    ];
+}
+if (! is_dir($public . '/assets')) {
+    mkdir($public . '/assets', 0775, true);
+}
+file_put_contents(
+    $public . '/assets/search-index.json',
+    json_encode($searchEntries, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+);
+
 if (is_dir($public . '/assets')) {
     copyTree($public . '/assets', $dist . '/assets');
     echo "Copied public/assets → dist/assets\n";

@@ -1,3 +1,0 @@
-# PayPal
-
-`PayPalGateway::make($client)`.

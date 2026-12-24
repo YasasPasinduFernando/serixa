@@ -35,7 +35,7 @@ final class HomePage
         unset($query);
 
         $heroCopy = Column::make([
-            Badge::make('Stable v1.0.2 · Composer ready')->color('success')->class('hero-eyebrow'),
+            Badge::make('SERIXA v2.0.0 · Packagist & Composer ready')->color('success')->class('hero-eyebrow'),
             Text::make('Build expressive interfaces. Keep the web simple.')
                 ->as('h1')
                 ->size('2xl')
@@ -154,8 +154,8 @@ PHP),
                         Progress::make()->value(84)->label('Build progress'),
                     ])->gap(2),
                     Row::make([
-                        Chip::make('PHP 8.2')->color('primary'),
-                        Chip::make('SSR')->color('success'),
+                        Chip::make('PHP 8.2+')->color('primary'),
+                        Chip::make('SSR v2.0')->color('success'),
                         Chip::make('Semantic HTML'),
                     ])->gap(2)->class('component-chips'),
                 ])->gap(4)->class('component-preview'),

@@ -1,0 +1,25 @@
+name: Release Safety
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  secret-and-boundary-scan:
+    name: Safety Check — Secrets & Public/Private Boundary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - name: Run release safety check
+        run: |
+          if [ -f "AGENTS.md" ] || [ -d ".agents" ]; then
+            php tools/release/safety-check.php --mode=private
+          else
+            php tools/release/safety-check.php --mode=public
+          fi

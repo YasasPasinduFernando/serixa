@@ -1,3 +1,0 @@
-# Koko
-
-`KokoGateway::make($client)`.

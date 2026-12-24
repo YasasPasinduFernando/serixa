@@ -7,6 +7,7 @@ namespace App\Examples;
 use Serixa\Component\Badge;
 use Serixa\Component\Card;
 use Serixa\Component\Column;
+use Serixa\Component\Grid;
 use Serixa\Component\Text;
 use Serixa\Document\Document;
 
@@ -19,24 +20,27 @@ final class BlogExamplePage extends ExamplePage
     {
         unset($query);
 
+        $latest = Card::make()
+            ->title('Latest post')
+            ->child(
+                Column::make([
+                    Text::make('SERIXA v2.0.0 — The Modern PHP UI Ecosystem')->weight('semibold'),
+                    Text::make('Security hardening, dark mode theme fixes, responsive Grid, and Packagist-ready Composer tooling.')->tone('muted')->size('sm'),
+                    Badge::make('Published')->color('success'),
+                ])->gap(2)->alignStart(),
+            );
+
+        $categories = Card::make()
+            ->title('Categories')
+            ->child(Text::make('Guides · Releases · Architecture · Accessibility')->tone('muted'));
+
         return self::showcase(
             'examples-blog',
             'Blog Showcase',
             'Content-focused layout inspired by the official blog starter.',
             [
-                Card::make()
-                    ->title('Latest posts')
-                    ->child(
-                        Column::make([
-                            Text::make('Shipping SERIXA v1.0 RC')->weight('semibold'),
-                            Text::make('Release candidate notes for the ecosystem.')->tone('muted')->size('sm'),
-                            Badge::make('Published'),
-                        ])->gap(2),
-                    ),
-                Card::make()
-                    ->title('Categories')
-                    ->child(Text::make('Guides · Releases · Architecture')->tone('muted')),
-                self::metric('Posts', '128'),
+                Grid::make([$latest, $categories])->columns(['base' => 1, 'md' => 2])->gap(5)->fill(),
+                self::metric('Published articles', '128'),
             ],
         );
     }

@@ -51,13 +51,13 @@ final class SiteLayout
                                 ])->gap(1),
                             ])->gap(3)->alignCenter(),
                             Row::make([
-                                Link::make('Documentation')->href('https://serixa.yasaboy.com'),
+                                Link::make('Documentation')->href('?page=docs-introduction'),
                                 Link::make('GitHub')->href('https://github.com/YasasPasinduFernando/serixa'),
                                 Link::make('Security')->href('https://github.com/YasasPasinduFernando/serixa/blob/main/SECURITY.md'),
                             ])->gap(4)->class('footer-links'),
-                        ])->spaceBetween()->alignCenter()->class('footer-main'),
-                        Text::make('Built with SERIXA. Rendered as semantic HTML.')->size('sm')->tone('muted'),
-                    ])->gap(5),
+                        ])->spaceBetween()->alignCenter()->fill()->class('footer-main'),
+                        Text::make('Built with SERIXA v2.0.0. Rendered as semantic HTML.')->size('sm')->tone('muted')->class('footer-tagline'),
+                    ])->gap(4)->fill(),
                 )->maxWidth('xl')->padding('none'),
             )->class('site-footer')->attribute('role', 'contentinfo'),
         ])

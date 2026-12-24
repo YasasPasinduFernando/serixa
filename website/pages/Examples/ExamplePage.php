@@ -34,16 +34,18 @@ abstract class ExamplePage
             Link::make('CRM')->href('?page=examples-crm')->active($route === 'examples-crm'),
             Link::make('Ecommerce')->href('?page=examples-ecommerce')->active($route === 'examples-ecommerce'),
             Link::make('Portfolio')->href('?page=examples-portfolio')->active($route === 'examples-portfolio'),
-        ])->gap(3)->class('example-nav');
+        ])->gap(3)->wrap()->class('example-nav');
 
         $page = Container::make(
             Column::make([
                 $nav,
-                Text::make($title)->as('h1')->size('2xl')->weight('bold'),
-                Text::make($summary)->tone('muted'),
-                Column::make($sections)->gap(4),
-            ])->gap(5)->alignStart(),
-        )->maxWidth('xl')->padding('lg');
+                Column::make([
+                    Text::make($title)->as('h1')->size('2xl')->weight('bold'),
+                    Text::make($summary)->tone('muted'),
+                ])->gap(2)->alignStart(),
+                Column::make($sections)->gap(5)->alignStretch(),
+            ])->gap(5)->alignStretch(),
+        )->maxWidth('xl')->padding('lg')->class('site-section-container');
 
         return SiteLayout::wrap($route, $page, $title);
     }

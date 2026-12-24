@@ -63,6 +63,5 @@
         "benchmark": "php tools/benchmark/run.php"
     },
     "minimum-stability": "dev",
-    "prefer-stable": true,
-    "private": true
+    "prefer-stable": true
 }

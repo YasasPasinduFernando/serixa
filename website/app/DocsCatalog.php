@@ -25,13 +25,17 @@ final class DocsCatalog
             ['slug' => 'installation', 'title' => 'Installation', 'group' => 'Getting started', 'source' => 'installation.md', 'marker' => 'Installing via Composer'],
             ['slug' => 'quick-start', 'title' => 'Quick Start', 'group' => 'Getting started', 'source' => 'getting-started.md', 'marker' => 'The fastest path'],
             ['slug' => 'first-application', 'title' => 'First Application', 'group' => 'Getting started', 'source' => 'first-blog.md', 'marker' => 'Build a blog'],
+            ['slug' => 'upgrade-v2', 'title' => 'Upgrade to v2.0', 'group' => 'Getting started', 'source' => 'UPGRADE-v2.md', 'marker' => 'Breaking Changes'],
+            ['slug' => 'release-notes', 'title' => 'Release Notes v2.0', 'group' => 'Getting started', 'source' => 'RELEASE-NOTES-v2.md', 'marker' => 'SERIXA v2.0.0'],
+            ['slug' => 'widget-tree', 'title' => 'Widget Tree', 'group' => 'Core', 'source' => 'widget-tree.md', 'marker' => 'Widget Tree'],
             ['slug' => 'rendering', 'title' => 'Rendering', 'group' => 'Core', 'source' => 'rendering-engine.md', 'marker' => 'Rendering'],
             ['slug' => 'widgets', 'title' => 'Widgets', 'group' => 'Core', 'source' => 'ui-foundation.md', 'marker' => 'UI Foundation'],
             ['slug' => 'layouts', 'title' => 'Layouts', 'group' => 'Core', 'source' => 'layout-engine.md', 'marker' => 'Layout engine'],
             ['slug' => 'forms', 'title' => 'Forms', 'group' => 'Core', 'source' => 'forms.md', 'marker' => 'Forms'],
-            ['slug' => 'themes', 'title' => 'Themes', 'group' => 'Core', 'source' => 'layout-engine.md', 'marker' => 'Theme seam'],
+            ['slug' => 'themes', 'title' => 'Themes', 'group' => 'Core', 'source' => 'themes.md', 'marker' => 'DefaultTheme'],
             ['slug' => 'styling', 'title' => 'Styling', 'group' => 'Core', 'source' => 'styling.md', 'marker' => 'SERIXA styling'],
             ['slug' => 'assets', 'title' => 'Assets', 'group' => 'Core', 'source' => 'assets.md', 'marker' => 'Asset pipeline'],
+            ['slug' => 'state-events', 'title' => 'State & Events', 'group' => 'Core', 'source' => 'state-and-events.md', 'marker' => 'StateManager'],
             ['slug' => 'cli', 'title' => 'CLI', 'group' => 'Tooling', 'source' => 'cli.md', 'marker' => 'CLI'],
             ['slug' => 'packages', 'title' => 'Packages', 'group' => 'Ecosystem', 'source' => 'monorepo.md', 'marker' => 'Monorepo'],
             ['slug' => 'icons', 'title' => 'Icons', 'group' => 'Ecosystem', 'source' => 'icons.md', 'marker' => 'Icons'],
@@ -45,7 +49,7 @@ final class DocsCatalog
             ['slug' => 'performance', 'title' => 'Performance', 'group' => 'Guides', 'source' => 'performance-v1.md', 'marker' => 'Performance'],
             ['slug' => 'accessibility', 'title' => 'Accessibility', 'group' => 'Guides', 'source' => 'accessibility.md', 'marker' => 'Accessibility'],
             ['slug' => 'faq', 'title' => 'FAQ', 'group' => 'Guides', 'source' => 'faq.md', 'marker' => 'FAQ'],
-            ['slug' => 'roadmap', 'title' => 'Roadmap', 'group' => 'Guides', 'source' => '@roadmap', 'marker' => 'Roadmap'],
+            ['slug' => 'roadmap', 'title' => 'Roadmap', 'group' => 'Guides', 'source' => 'roadmap.md', 'marker' => 'SERIXA Roadmap'],
         ];
     }
 
@@ -127,12 +131,8 @@ final class DocsCatalog
 
     public static function resolvePath(string $source): string
     {
-        /** @var array{docs_path: string, roadmap_path: string} $config */
+        /** @var array{docs_path: string} $config */
         $config = require dirname(__DIR__) . '/config/app.php';
-
-        if ($source === '@roadmap') {
-            return $config['roadmap_path'];
-        }
 
         return rtrim($config['docs_path'], DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . $source;
     }

@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-use Serixa\Styling\StyleSheet;
-
 use Serixa\AuthUi\Components\BrandLogo;
 use Serixa\AuthUi\Layout\AuthAside;
 use Serixa\AuthUi\Layout\AuthIllustration;
@@ -13,6 +11,7 @@ use Serixa\AuthUi\Layout\AuthLayout;
 use Serixa\AuthUi\Pages\MagicLinkCard;
 use Serixa\Document\Document;
 use Serixa\Rendering\Renderer;
+use Serixa\Styling\StyleSheet;
 
 $layout = AuthLayout::make()
     ->aside(AuthAside::make('Passwordless sign-in', 'Email a one-time link. Your app sends the mail.'))

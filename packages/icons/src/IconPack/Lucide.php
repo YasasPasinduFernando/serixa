@@ -51,6 +51,10 @@ final class Lucide extends AbstractOutlinePack
             'house' => 'home',
             'panel-left' => 'bars-3',
             'filter' => 'funnels',
+            'funnel' => 'funnels',
+            'video-camera' => 'camera',
+            'video' => 'camera',
+            'identification' => 'user-circle',
         ];
     }
 }

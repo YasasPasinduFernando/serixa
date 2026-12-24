@@ -1,7 +1,7 @@
 {
-    "version": "1.0.0",
-    "built_at": "2026-11-01T01:50:01+00:00",
-    "compile_ms": 5.43,
+    "version": "2.0.0",
+    "built_at": "2026-12-24T03:54:23+00:00",
+    "compile_ms": 3.68,
     "css": "/assets/serixa.css",
     "selectors": [
         ":root",
@@ -28,9 +28,13 @@
         ".sx-label",
         ".sx-text",
         ".sx-text-muted",
-        ".sx-heading"
+        ".sx-heading",
+        "[data-serixa-tab][aria-selected=\"true\"]",
+        "[data-serixa-tab][aria-selected=\"false\"]",
+        ":is(.dark, [data-theme=\"dark\"]) [data-serixa-tab][aria-selected=\"true\"]",
+        ":is(.dark, [data-theme=\"dark\"]) [data-serixa-tab][aria-selected=\"false\"]"
     ],
-    "selector_count": 25,
+    "selector_count": 29,
     "tokens": [
         "color.primary",
         "color.primary.hover",
@@ -85,7 +89,7 @@
         "resources/css/app.css"
     ],
     "sizes": {
-        "serixa.css": 67047,
-        "theme": 4509
+        "serixa.css": 85258,
+        "theme": 4915
     }
 }

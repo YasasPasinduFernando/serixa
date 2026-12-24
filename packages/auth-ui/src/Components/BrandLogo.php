@@ -72,16 +72,13 @@ final class BrandLogo extends Component implements AuthWidgetInterface
             sprintf('<span>%s</span>', $this->escape($this->text)),
         );
 
-        $attrs = $this->buildAttributeString($this->theme()->classes('auth.brand'));
-
         if ($this->href !== null) {
-            return sprintf(
-                '<a%s href="%s">%s</a>',
-                $attrs,
-                $this->escape($this->href),
-                $inner,
-            );
+            $attrs = $this->buildAttributeString($this->theme()->classes('auth.brand'), ['href' => $this->href]);
+
+            return Html::tag('a', $attrs, $inner);
         }
+
+        $attrs = $this->buildAttributeString($this->theme()->classes('auth.brand'));
 
         return Html::tag('div', $attrs, $inner);
     }

@@ -157,8 +157,18 @@ final class IconTest extends TestCase
 
     public function testHeroiconsAliases(): void
     {
-        $html = (new Renderer())->render(Icon::make('menu'));
-        $this->assertStringContainsString('<svg', $html);
+        $renderer = new Renderer();
+        foreach (['menu', 'funnel', 'video-camera', 'identification'] as $alias) {
+            $html = $renderer->render(Icon::make($alias));
+            $this->assertStringContainsString('<svg', $html, $alias);
+        }
+
+        foreach (['lucide', 'feather'] as $pack) {
+            foreach (['funnel', 'video-camera', 'video', 'identification'] as $alias) {
+                $html = $renderer->render(Icon::make($alias)->pack($pack));
+                $this->assertStringContainsString('<svg', $html, "$pack:$alias");
+            }
+        }
     }
 
     public function testClassFluentStillWorks(): void

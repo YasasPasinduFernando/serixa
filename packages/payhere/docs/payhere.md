@@ -1,3 +1,0 @@
-# PayHere
-
-`PayHereGateway::make($client)`.

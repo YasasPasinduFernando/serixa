@@ -4,28 +4,30 @@
 declare(strict_types=1);
 
 /**
- * Verify package skeletons exist and composer.json is readable.
+ * Verify package skeletons exist and composer.json is valid.
+ *
+ * Core public packages are always required; additional experimental or
+ * domain packages present in the private development workspace are also checked.
  */
 $root = dirname(__DIR__, 2);
-$packages = [
+$required = [
     'icons', 'charts', 'calendar', 'admin', 'auth-ui', 'devtools', 'cli', 'forms',
-    'rbac', 'permissions', 'organization', 'teams', 'activity-log', 'audit',
-    'cart', 'checkout', 'invoice', 'tax', 'subscriptions',
-    'cms', 'menu', 'seo', 'sitemap', 'blog',
-    'local-storage', 'aws-s3', 'cloudinary', 'google-drive', 'dropbox',
-    'media-library', 'file-manager', 'pdf', 'excel', 'word', 'zip',
-    'passkeys', 'webauthn', 'two-factor', 'recaptcha', 'hcaptcha',
-    'meilisearch', 'algolia', 'typesense', 'elasticsearch',
-    'openai', 'gemini', 'anthropic', 'deepseek', 'ollama',
-    'firebase', 'onesignal', 'twilio', 'slack', 'discord', 'telegram', 'whatsapp',
-    'google-calendar', 'outlook-calendar', 'ical', 'caldav',
-    'google-oauth', 'github-oauth', 'facebook-oauth', 'microsoft-oauth',
-    'stripe', 'paypal', 'payhere', 'koko',
 ];
 $failed = 0;
 
-foreach ($packages as $name) {
-    $composer = $root . '/packages/' . $name . '/composer.json';
+foreach ($required as $name) {
+    if (! is_file($root . '/packages/' . $name . '/composer.json')) {
+        fwrite(STDERR, "Missing required package composer.json for serixa/{$name}\n");
+        $failed++;
+    }
+}
+
+$dirs = glob($root . '/packages/*', GLOB_ONLYDIR) ?: [];
+sort($dirs);
+
+foreach ($dirs as $dir) {
+    $name = basename($dir);
+    $composer = $dir . '/composer.json';
     if (! is_file($composer)) {
         fwrite(STDERR, "Missing composer.json for serixa/{$name}\n");
         $failed++;

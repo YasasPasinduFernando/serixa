@@ -73,6 +73,17 @@ final class NewProjectCommand extends Command
 
         $namespace = 'App';
         $title = ucfirst($preset) . ' · ' . $name;
+        $useLocal = ! empty($options['local']);
+        $frameworkConstraint = $useLocal ? '*@dev' : '^2.0';
+        $repositoriesSection = $useLocal
+            ? sprintf(
+                "\n    \"repositories\": [\n        {\n            \"type\": \"path\",\n            \"url\": \"%s\",\n            \"options\": {\n                \"symlink\": true\n            }\n        }\n    ],",
+                $this->relativeFrameworkPath($target),
+            )
+            : '';
+        $stabilitySection = $useLocal
+            ? ",\n    \"minimum-stability\": \"dev\",\n    \"prefer-stable\": true"
+            : '';
 
         try {
             $this->templates->publish('project/base', $target, [
@@ -80,7 +91,9 @@ final class NewProjectCommand extends Command
                 'ProjectTitle' => $title,
                 'Preset' => $preset,
                 'Namespace' => $namespace,
-                'FrameworkPath' => $this->relativeFrameworkPath($target),
+                'FrameworkConstraint' => $frameworkConstraint,
+                'RepositoriesSection' => $repositoriesSection,
+                'StabilitySection' => $stabilitySection,
             ]);
 
             $presetDir = 'project/' . $preset;

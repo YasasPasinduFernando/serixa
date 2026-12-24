@@ -7,6 +7,7 @@ namespace Serixa\Cli\Commands;
 use Serixa\Cli\Command;
 use Serixa\Cli\InputOutput;
 use Serixa\Cli\Scaffold\WorkingDirectory;
+use Serixa\Serixa;
 
 /**
  * serixa doctor — environment and project health checks.
@@ -33,7 +34,7 @@ final class DoctorCommand extends Command
         $cwd = WorkingDirectory::get();
         $ok = true;
 
-        $io->writeln('SERIXA doctor');
+        $io->writeln(sprintf('SERIXA doctor (framework v%s)', Serixa::VERSION));
         $io->writeln(str_repeat('─', 40));
 
         $checks = [
