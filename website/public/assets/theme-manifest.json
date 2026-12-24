@@ -1,7 +1,7 @@
 {
     "version": "2.0.0",
-    "built_at": "2026-12-24T03:54:23+00:00",
-    "compile_ms": 3.68,
+    "built_at": "2026-12-24T04:09:26+00:00",
+    "compile_ms": 3.84,
     "css": "/assets/serixa.css",
     "selectors": [
         ":root",
@@ -89,7 +89,7 @@
         "resources/css/app.css"
     ],
     "sizes": {
-        "serixa.css": 85258,
+        "serixa.css": 85588,
         "theme": 4915
     }
 }

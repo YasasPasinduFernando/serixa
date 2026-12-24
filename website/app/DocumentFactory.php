@@ -58,13 +58,25 @@ final class DocumentFactory
             ->jsonLd(self::jsonLd($fullTitle, $desc, $canonical))
             ->body($body);
 
-        StyleSheet::register($document->assets());
-        ClientRuntime::register($document->assets());
+        StyleSheet::register($document->assets(), self::versionedAsset('/assets/serixa.css'));
+        ClientRuntime::register($document->assets(), self::versionedAsset('/assets/runtime/serixa.js'));
         $document->assets()->inlineScript(<<<'JS'
 document.addEventListener('click',function(e){var b=e.target.closest('[data-serixa-copy]');if(!b)return;var c=b.parentElement&&b.parentElement.querySelector('code');if(!c||!navigator.clipboard)return;navigator.clipboard.writeText(c.textContent||'').then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)});});
 JS);
 
         return $document;
+    }
+
+    public static function versionedAsset(string $publicUrl): string
+    {
+        $path = dirname(__DIR__) . '/public' . $publicUrl;
+        if (! is_file($path)) {
+            return $publicUrl;
+        }
+
+        $hash = substr((string) md5_file($path), 0, 8);
+
+        return $hash !== '' ? $publicUrl . '?v=' . $hash : $publicUrl;
     }
 
     private static function jsonLd(string $title, string $description, string $url): string
